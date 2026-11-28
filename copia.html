@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-BR" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>RESENHA FIGHT</title>
+  <style>
+    body {
+      margin: 0;
+      background: #222;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      user-select: none;
+      flex-direction: column;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+    canvas {
+      border: 4px solid #444;
+      box-shadow: 0 0 20px #00ffffaa;
+      display: block;
+      margin-top: 20px;
+      border-radius: 15px;
+      background-size: cover;
+      background-position: center center;
+    }
+    #menu {
+      margin-bottom: 20px;
+      text-align: center;
+      background: #111a;
+      padding: 15px 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px #00ffffaa;
+      width: 520px;
+    }
+    #menu button {
+      padding: 12px 40px;
+      font-size: 22px;
+      cursor: pointer;
+      background: linear-gradient(90deg, #00d2ff, #3a47d5);
+      border: none;
+      color: white;
+      border-radius: 12px;
+      margin-bottom: 15px;
+      transition: background 0.3s ease;
+    }
+    #menu button:hover {
+      background: linear-gradient(90deg, #3a47d5, #00d2ff);
+    }
+    #placar, #infoRound {
+      font-size: 20px;
+      margin-top: 12px;
+      font-weight: bold;
+      letter-spacing: 1.2px;
+    }
+    select {
+      margin: 0 10px 10px 10px;
+      padding: 6px 12px;
+      font-size: 18px;
+      border-radius: 10px;
+      border: none;
+      background: #222;
+      color: white;
+      cursor: pointer;
+      box-shadow: inset 0 0 5px #00ffffaa;
+      transition: background 0.3s ease;
+    }
+    select:hover {
+      background: #005577;
+    }
+    label {
+      font-size: 18px;
+      margin-right: 5px;
+    }
+  </style>
+</head>
+<body>
+  <div id="menu">
+    <button id="btnIniciar">Iniciar Jogo</button><br />
+    <label for="modoJogador2Select">Modo Jogador 2:</label>
+    <select id="modoJogador2Select">
+      <option value="ia" selected>IA</option>
+      <option value="player">Jogador</option>
+    </select>
+    <label for="dificuldadeIASelect">Dificuldade IA:</label>
+    <select id="dificuldadeIASelect">
+      <option value="facil">Fácil</option>
+      <option value="medio" selected>Médio</option>
+      <option value="dificil">luishardS</option>
+    </select>
+    <label for="mapaSelect">Mapa:</label>
+    <select id="mapaSelect">
+      <option value="mapa1.png" selected>Mapa 1</option>
+      <option value="mapa2.png">Mapa 2</option>
+      <option value="mapa3.gif">Mapa 3</option>
+    </select>
+    <div id="placar"></div>
+    <div id="infoRound"></div>
+  </div>
+
+  <canvas id="gameCanvas" width="800" height="400"></canvas>
+
+  <!-- Scripts -->
+  <script src="game.js"></script>
+
+  <!-- 
+    Estrutura recomendada de pastas:
+    / (pasta raiz)
+      game.html  (este arquivo)
+      game.js    (seu script principal)
+      /images/
+        blue_idle.png
+        blue_andar1.png
+        blue_andar2.png
+        blue_ataque.png
+        blue_bloqueio.png
+        red_idle.png
+        red_andar1.png
+        red_andar2.png
+        red_ataque.png
+        red_bloqueio.png
+        mapa1.png
+        mapa2.png
+        mapa3.gif
+      /sounds_game/
+        attack.wav
+        block.wav
+        jump.wav
+        victory.wav
+        defeat.wav
+      /music_game/
+        background.mp3
+  -->
+</body>
+</html>
+
+
+

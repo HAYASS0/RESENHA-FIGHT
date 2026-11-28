@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>RESENHA FIGHT</title>
+
+<style>
+body{
+    margin:0;
+    background:#222;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    user-select:none;
+    flex-direction:column;
+    color:white;
+    font-family:Arial,sans-serif;
+}
+
+/* ========================= */
+/* TELA INICIAL */
+/* ========================= */
+
+#telaInicial{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    background:linear-gradient(
+        135deg,
+        #000000,
+        #111111,
+        #001a33,
+        #000000
+    );
+
+    z-index:9999;
+}
+
+#tituloJogo{
+    font-size:90px;
+    margin-bottom:40px;
+
+    color:white;
+
+    text-shadow:
+    0 0 10px cyan,
+    0 0 20px cyan,
+    0 0 40px cyan,
+    0 0 80px cyan;
+
+    animation:pulsar 2s infinite;
+}
+
+@keyframes pulsar{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.05);}
+    100%{transform:scale(1);}
+}
+
+#btnStart{
+    padding:20px 80px;
+    font-size:32px;
+    font-weight:bold;
+
+    border:none;
+    border-radius:15px;
+
+    cursor:pointer;
+
+    background:linear-gradient(
+        90deg,
+        #00d2ff,
+        #3a47d5
+    );
+
+    color:white;
+
+    transition:0.3s;
+}
+
+#btnStart:hover{
+    transform:scale(1.1);
+}
+
+/* ========================= */
+/* MENU NORMAL */
+/* ========================= */
+
+#menu{
+    display:none;
+
+    margin-bottom:20px;
+    text-align:center;
+    background:#111a;
+    padding:15px 30px;
+    border-radius:15px;
+    box-shadow:0 0 15px #00ffffaa;
+    width:520px;
+}
+
+#menu button{
+    padding:12px 40px;
+    font-size:22px;
+    cursor:pointer;
+    background:linear-gradient(90deg,#00d2ff,#3a47d5);
+    border:none;
+    color:white;
+    border-radius:12px;
+    margin-bottom:15px;
+}
+
+#placar,
+#infoRound{
+    font-size:20px;
+    margin-top:12px;
+    font-weight:bold;
+}
+
+select{
+    margin:0 10px 10px 10px;
+    padding:6px 12px;
+    font-size:18px;
+    border-radius:10px;
+    border:none;
+    background:#222;
+    color:white;
+}
+
+label{
+    font-size:18px;
+}
+
+canvas{
+    border:4px solid #444;
+    box-shadow:0 0 20px #00ffffaa;
+    display:block;
+    margin-top:20px;
+    border-radius:15px;
+    background-size:cover;
+    background-position:center;
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- TELA INICIAL -->
+
+<div id="telaInicial">
+
+    <h1 id="tituloJogo">
+        RESENHA FIGHT
+    </h1>
+
+    <button id="btnStart">
+        START
+    </button>
+
+</div>
+
+<!-- MENU DO JOGO -->
+
+<div id="menu">
+
+    <button id="btnIniciar">
+        Iniciar Jogo
+    </button>
+
+    <br>
+
+    <label for="modoJogador2Select">
+        Modo Jogador 2:
+    </label>
+
+    <select id="modoJogador2Select">
+        <option value="ia" selected>
+            IA
+        </option>
+
+        <option value="player">
+            Jogador
+        </option>
+    </select>
+
+    <label for="dificuldadeIASelect">
+        Dificuldade IA:
+    </label>
+
+    <select id="dificuldadeIASelect">
+        <option value="facil">
+            Fácil
+        </option>
+
+        <option value="medio" selected>
+            Médio
+        </option>
+
+        <option value="dificil">
+            Difícil
+        </option>
+    </select>
+
+    <label for="mapaSelect">
+        Mapa:
+    </label>
+
+    <select id="mapaSelect">
+        <option value="mapa1.png" selected>
+            Mapa 1
+        </option>
+
+        <option value="mapa2.png">
+            Mapa 2
+        </option>
+
+        <option value="mapa3.gif">
+            Mapa 3
+        </option>
+    </select>
+
+    <div id="placar"></div>
+    <div id="infoRound"></div>
+
+</div>
+
+<canvas id="gameCanvas" width="800" height="400"></canvas>
+
+<script src="game.js"></script>
+
+<script>
+
+const telaInicial = document.getElementById("telaInicial");
+const btnStart = document.getElementById("btnStart");
+const menu = document.getElementById("menu");
+
+btnStart.addEventListener("click", () => {
+
+    telaInicial.style.display = "none";
+
+    menu.style.display = "block";
+
+
+});
+
+</script>
+
+</body>
+</html>
